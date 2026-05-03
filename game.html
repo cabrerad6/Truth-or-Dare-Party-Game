@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Play – Truth or Dare Party Game</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body class="game-page">
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-logo">🎲 Truth or Dare</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="game.html" class="active">Play Game</a></li>
+      <li><a href="process.html">How I Made This</a></li>
+    </ul>
+    <button class="nav-toggle" onclick="toggleNav()">☰</button>
+  </nav>
+
+  <div class="game-container">
+
+    <!-- LEFT PANEL: Players + Scores -->
+    <aside class="players-panel">
+      <h2>👥 Players</h2>
+      <div class="add-player-row">
+        <input type="text" id="playerInput" placeholder="Enter name..." maxlength="20" onkeydown="if(event.key==='Enter') addPlayer()"/>
+        <button class="btn btn-sm btn-accent" onclick="addPlayer()">Add</button>
+      </div>
+      <ul id="playerList" class="player-list"></ul>
+      <div class="panel-stats">
+        <div class="stat"><span id="turnCounter">0</span><small>Turns</small></div>
+        <div class="stat"><span id="roundCounter">1</span><small>Round</small></div>
+      </div>
+      <button class="btn btn-danger btn-full" onclick="resetGame()">🔄 Reset Game</button>
+    </aside>
+
+    <!-- CENTER: Game Area -->
+    <main class="game-main">
+
+      <!-- Current Player Banner -->
+      <div class="current-player-banner" id="currentPlayerBanner">
+        Add players to begin! 👆
+      </div>
+
+      <!-- Category Selector -->
+      <div class="category-row">
+        <button class="cat-btn active" data-cat="all" onclick="selectCategory(this,'all')">🎲 All</button>
+        <button class="cat-btn" data-cat="friends" onclick="selectCategory(this,'friends')">👫 Friends</button>
+        <button class="cat-btn" data-cat="party" onclick="selectCategory(this,'party')">🥳 Party</button>
+        <button class="cat-btn" data-cat="funny" onclick="selectCategory(this,'funny')">😂 Funny</button>
+        <button class="cat-btn" data-cat="school" onclick="selectCategory(this,'school')">📚 School</button>
+        <button class="cat-btn" data-cat="spicy" onclick="selectCategory(this,'spicy')">🌶️ Spicy</button>
+      </div>
+
+      <!-- Choice Buttons -->
+      <div class="choice-buttons">
+        <button class="choice-btn truth-btn" onclick="getPrompt('truth')">
+          <span class="choice-icon">💬</span>
+          <span class="choice-label">Truth</span>
+        </button>
+        <div class="or-divider">OR</div>
+        <button class="choice-btn dare-btn" onclick="getPrompt('dare')">
+          <span class="choice-icon">🔥</span>
+          <span class="choice-label">Dare</span>
+        </button>
+      </div>
+
+      <!-- Prompt Card -->
+      <div class="prompt-card" id="promptCard">
+        <div class="prompt-card-inner" id="promptCardInner">
+          <div class="prompt-card-front">
+            <p>Pick <strong>Truth</strong> or <strong>Dare</strong> above to get started!</p>
+          </div>
+          <div class="prompt-card-back" id="promptCardBack">
+            <div class="prompt-type-badge" id="promptTypeBadge">Truth</div>
+            <p id="promptText">Your prompt will appear here.</p>
+            <div class="prompt-actions">
+              <button class="btn btn-sm btn-success" onclick="markComplete()">✅ Done! +1 point</button>
+              <button class="btn btn-sm btn-skip" onclick="skipPrompt()">⏭️ Skip</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- SCOREBOARD MODAL -->
+  <div class="modal-overlay" id="scoreModal" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h2>🏆 Scoreboard</h2>
+      <ul id="scoreList" class="score-list"></ul>
+      <button class="btn btn-primary" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <!-- Floating scoreboard btn -->
+  <button class="fab" onclick="openScoreboard()" title="Scoreboard">🏆</button>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>How I Made This – Truth or Dare</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body class="process-page">
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-logo">🎲 Truth or Dare</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="game.html">Play Game</a></li>
+      <li><a href="process.html" class="active">How I Made This</a></li>
+    </ul>
+    <button class="nav-toggle" onclick="toggleNav()">☰</button>
+  </nav>
+
+  <div class="process-container">
+
+    <div class="process-header">
+      <div class="process-badge">CSIT 212 Final Project</div>
+      <h1>How I Made This 🤖</h1>
+      <p class="process-intro">This entire website was built by prompting an AI tool (Claude by Anthropic). No manual coding or deployment was done by me. Below are the major prompts I used and what each one produced.</p>
+    </div>
+
+    <!-- TOOLS USED -->
+    <div class="tools-section">
+      <h2>🛠️ Tools Used</h2>
+      <div class="tools-grid">
+        <div class="tool-badge">🤖 Claude AI (Anthropic)</div>
+        <div class="tool-badge">💻 GitHub</div>
+        <div class="tool-badge">🌐 GitHub Pages</div>
+        <div class="tool-badge">📝 HTML / CSS / JS</div>
+      </div>
+    </div>
+
+    <!-- PROMPTS TIMELINE -->
+    <div class="prompts-timeline">
+      <h2>📋 Major Prompts &amp; Results</h2>
+
+      <div class="prompt-entry">
+        <div class="prompt-number">Prompt 1</div>
+        <div class="prompt-content">
+          <div class="prompt-box">
+            <strong>The Prompt I Used:</strong>
+            <p>"Act as an AI autocoding web developer. I need to complete my CSIT 212 Final Project by building a public website completely through prompting, with no manual coding or deployment done by me. Create a website called 'Truth or Dare Party Game.' The website should let users play a fun, clean Truth or Dare game with different categories and random prompts. Include a homepage, a main game page, an 'Add Player Names' feature, a score/turn counter, a reset button, and a Project Process page. Deploy using GitHub Pages."</p>
+          </div>
+          <div class="result-box">
+            <strong>✅ What This Produced:</strong>
+            <p>This was my main project prompt. Claude generated the complete project plan, created all three HTML pages (index.html, game.html, process.html), a full CSS stylesheet, and a JavaScript file with all game logic. It also provided step-by-step GitHub Pages deployment instructions.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="prompt-entry">
+        <div class="prompt-number">Prompt 2</div>
+        <div class="prompt-content">
+          <div class="prompt-box">
+            <strong>The Prompt I Used:</strong>
+            <p>"Create a modern, fun, colorful game-style website with 5 categories: Friends, Party, Funny, School-Friendly, and Spicy-but-Clean. All prompts must be appropriate and safe for a college class project. Include at least 10 truths and 10 dares per category."</p>
+          </div>
+          <div class="result-box">
+            <strong>✅ What This Produced:</strong>
+            <p>Claude created a full prompt database in JavaScript with over 100 truth and dare questions organized into 5 categories. Each prompt was reviewed to be clean and college-appropriate. The prompts were stored in a structured JavaScript object so the game could randomly select them by category.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="prompt-entry">
+        <div class="prompt-number">Prompt 3</div>
+        <div class="prompt-content">
+          <div class="prompt-box">
+            <strong>The Prompt I Used:</strong>
+            <p>"Add an 'Add Player Names' feature so the game can randomly choose whose turn it is. Include a turn counter and a score tracker that gives +1 point when a player completes their challenge. Add a reset button to restart the game."</p>
+          </div>
+          <div class="result-box">
+            <strong>✅ What This Produced:</strong>
+            <p>Claude added the player management system, including adding/removing players, a turn rotation algorithm, score tracking per player, a round counter, and a full reset function that clears all scores and returns the game to its starting state.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="prompt-entry">
+        <div class="prompt-number">Prompt 4</div>
+        <div class="prompt-content">
+          <div class="prompt-box">
+            <strong>The Prompt I Used:</strong>
+            <p>"Make the design clean, interactive, and easy to use. Use bright colors, fun fonts, animated cards, floating bubbles in the background, and a flip animation when a truth or dare prompt is revealed."</p>
+          </div>
+          <div class="result-box">
+            <strong>✅ What This Produced:</strong>
+            <p>Claude designed the full CSS stylesheet with a vibrant color palette, Google Fonts (Boogaloo and Nunito), animated background bubbles, a card flip animation for prompt reveals, hover effects on buttons, a responsive mobile layout, and a floating scoreboard button.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="prompt-entry">
+        <div class="prompt-number">Prompt 5</div>
+        <div class="prompt-content">
+          <div class="prompt-box">
+            <strong>The Prompt I Used:</strong>
+            <p>"Give me step-by-step instructions to deploy this site publicly using GitHub Pages so I can share a real URL. I should not need to write any code myself — only follow your instructions."</p>
+          </div>
+          <div class="result-box">
+            <strong>✅ What This Produced:</strong>
+            <p>Claude provided detailed deployment instructions covering: creating a GitHub account, creating a new repository, uploading the three project files (index.html, style.css, script.js), enabling GitHub Pages in repository settings, and getting the live public URL. This page you are reading right now was also part of that output.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- DEPLOYMENT STEPS -->
+    <div class="deploy-section">
+      <h2>🚀 Deployment Steps (GitHub Pages)</h2>
+      <ol class="deploy-steps">
+        <li>Go to <strong>github.com</strong> and create a free account (or log in).</li>
+        <li>Click the <strong>"+" icon</strong> → "New repository." Name it <code>truth-or-dare</code>. Set it to <strong>Public</strong>. Click "Create repository."</li>
+        <li>Click <strong>"uploading an existing file"</strong> and drag all three files: <code>index.html</code>, <code>style.css</code>, <code>script.js</code>, <code>game.html</code>, <code>process.html</code>.</li>
+        <li>Click <strong>"Commit changes."</strong></li>
+        <li>Go to <strong>Settings → Pages</strong>. Under "Branch," select <code>main</code> and click Save.</li>
+        <li>Wait ~60 seconds, then your site will be live at: <code>https://YOUR-USERNAME.github.io/truth-or-dare/</code></li>
+      </ol>
+    </div>
+
+    <!-- REFLECTION -->
+    <div class="reflection-section">
+      <h2>💭 Reflection</h2>
+      <p>This project demonstrates how AI tools like Claude can generate fully functional, multi-page websites from plain English prompts alone. I never wrote a single line of code myself. Instead, I described what I wanted, and the AI produced all the HTML, CSS, and JavaScript needed. The process shows that AI autocoding tools are capable of handling real-world web development tasks — from UI design to game logic to deployment guidance — making web development accessible even without a coding background.</p>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    <p>Truth or Dare Party Game &bull; CSIT 212 Final Project &bull; Built with AI 🤖</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
